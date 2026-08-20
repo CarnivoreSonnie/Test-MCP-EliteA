@@ -2,9 +2,11 @@ import { test, expect } from '@playwright/test';
 
 test('navigate from Services to Client Work', async ({ page }) => {
   await page.goto('https://www.epam.com/');
+  await expect(page).toHaveTitle(/EPAM/i);
 
-  await page.getByRole('link', { name: 'Services' }).hover();
-  await page.getByRole('link', { name: 'Services' }).click();
+  const servicesLink = page.getByRole('link', { name: 'Services' });
+  await servicesLink.hover();
+  await servicesLink.click();
 
   await page.getByRole('link', { name: 'Explore Our Client Work' }).click();
 
